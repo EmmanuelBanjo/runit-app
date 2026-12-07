@@ -1,9 +1,12 @@
 # RunIt app: shipped, measured and recovered (RunIt Weekend)
 
+[![runit Weekend 2026 · Verified by SKILL.SCH](screenshots/runit_badge.png)](https://skill-sch.com/certificate/runit-harden-efa9145a74e4)
+
 A small Python web app, containerised with Docker, deployed by a GitHub Actions pipeline to Azure Container Apps, and run with the basics of reliability engineering.
 
 ## Live app
 https://runit-app.purplecoast-9205cf2c.northeurope.azurecontainerapps.io
+![live_page](screenshots/liveapp.png)
 
 ## Architecture
 GitHub push to `main` → GitHub Actions (build the image, push it to GitHub Container Registry as `ghcr.io/emmanuelbanjo/runit-app:<short sha>`, deploy) → Azure Container Apps (`runit-app` in resource group `runit-rg`, North Europe) → users.
