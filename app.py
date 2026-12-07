@@ -2,10 +2,12 @@ import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 MESSAGE = "Hello from RunIt Weekend!"
+# Required setting: read once at start-up, outside any try/except. If it is missing, the app refuses to start.
+DISCOUNT = int(os.environ["DISCOUNT_PERCENT"])
 
 
 def home_page():
-    return f"<h1>{MESSAGE}</h1><p>Now with a health check, an SLO and a rollback plan.</p>"
+    return f"<h1>{MESSAGE}</h1><p>Today only: {DISCOUNT}% off all courses!</p>"
 
 
 class Handler(BaseHTTPRequestHandler):
